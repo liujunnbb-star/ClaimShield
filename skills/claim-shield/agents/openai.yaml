@@ -1,0 +1,4 @@
+interface:
+  display_name: "ClaimShield"
+  short_description: "Audit research claims for overclaiming and missing evidence"
+  default_prompt: "Use $claim-shield to check my draft for overclaiming, unsupported causal or significance wording, missing limitations, and claims without evidence."

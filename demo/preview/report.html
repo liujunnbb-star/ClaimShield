@@ -1,0 +1,38 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ClaimShield · Audit</title><style>
+*{box-sizing:border-box}body{margin:0 auto;padding:5vw 4vw;max-width:1120px;
+font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;color:#1e2a2d;background:#faf8f2}
+header{font:bold 13px/1.2 ui-monospace,Consolas,monospace;letter-spacing:2.4px;color:#0b6158}
+h1{font:normal clamp(30px,5vw,50px) Georgia,serif;margin:18px 0 6px}
+p,small{color:#58686b}code,pre{font-family:ui-monospace,Consolas,monospace}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:22px 0}
+.card{background:#fff;border:1px solid #e2ded2;border-radius:10px;padding:14px 16px}
+.card b{display:block;font:700 28px/1.1 Georgia,serif;margin-bottom:4px}
+.card span{font:600 11px/1.3 ui-monospace,Consolas,monospace;letter-spacing:1.2px;color:#6a787a}
+.card.ERROR b{color:#b23a2a}.card.WARN b{color:#9a6a00}.card.INFO b{color:#2f5d8a}
+section{margin:30px 0}h2{font:normal 24px/1.2 Georgia,serif;margin:0 0 12px}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid #e2ded2;font-size:14px}
+th,td{padding:10px 12px;border-bottom:1px solid #ece8dc;text-align:left;vertical-align:top}
+th{background:#f1eee4;font:600 11px/1.3 ui-monospace,Consolas,monospace;letter-spacing:1px;text-transform:uppercase;color:#526265}
+.badge{display:inline-block;padding:2px 7px;border-radius:999px;font:700 11px/1.4 ui-monospace,Consolas,monospace}
+.badge.ERROR{background:#f7dfd9;color:#9c2f20}.badge.WARN{background:#f6ecd0;color:#7c5600}
+.badge.INFO{background:#e1ebf5;color:#275278}
+.buttons{margin:0 0 12px}button{cursor:pointer;border:1px solid #cfc9b9;border-radius:7px;
+margin:0 6px 6px 0;background:#fff;padding:8px 13px;font:600 12px/1 ui-monospace,Consolas,monospace}
+button[aria-pressed=true]{background:#17383e;color:#fff;border-color:#17383e}
+pre{margin:6px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;color:#4c5c5f}
+.note{background:#fff;border-left:3px solid #0b6158;padding:12px 16px;margin:18px 0;color:#4c5c5f}
+.table-wrap{overflow-x:auto}@media(max-width:760px){th,td{padding:8px;font-size:13px}}
+</style><header>◩ &nbsp; CLAIM SHIELD &nbsp; / &nbsp; AUDIT</header>
+<h1>Is every claim defensible?</h1>
+<p>Defensive-writing audit of <b>7</b> line(s),
+<b>3</b> claim-ledger item(s). Heuristic only; verify every
+claim against the actual data and prior work.</p><div class="cards"><div class="card ERROR"><b>1</b><span>ERROR</span></div><div class="card WARN"><b>7</b><span>WARN</span></div><div class="card INFO"><b>0</b><span>INFO</span></div><div class="card"><b>7</b><span>LINES</span></div><div class="card"><b>2/3</b><span>CLAIMS FOUND</span></div></div><section id="issues"><h2>Issues</h2><div class="buttons"><button class="filter" data-sev="ALL" aria-pressed="true" onclick="filterBy(this)">ALL</button><button class="filter" data-sev="ERROR" aria-pressed="false" onclick="filterBy(this)">ERROR</button><button class="filter" data-sev="WARN" aria-pressed="false" onclick="filterBy(this)">WARN</button><button class="filter" data-sev="INFO" aria-pressed="false" onclick="filterBy(this)">INFO</button></div><div class="table-wrap"><table><thead><tr><th>Severity</th><th>Code</th><th>Location</th><th>Finding</th><th>Suggested action</th></tr></thead><tbody><tr data-sev="ERROR"><td><span class="badge ERROR">ERROR</span></td><td><code>CLAIM_NO_EVIDENCE</code></td><td>claims.json</td><td>claim C2 has no evidence pointer<pre>实验表明该方法显著优于基线。</pre></td><td>Link each claim to a table, figure, section, proof, or experiment ID.</td></tr><tr data-sev="WARN"><td><span class="badge WARN">WARN</span></td><td><code>CLAIM_NOT_FOUND</code></td><td>claims.json</td><td>claim C3 text was not found in the manuscript<pre>该方法在真实机器人上达到 95% 成功率。</pre></td><td>The ledger may be stale; update the claim text or the manuscript.</td></tr><tr data-sev="WARN"><td><span class="badge WARN">WARN</span></td><td><code>ABSOLUTE_CLAIM</code></td><td>draft.md:3</td><td>absolute or overclaiming wording: &#x27;首次&#x27;<pre># 防御性写作示例草稿  本文首次提出一种完全自动的示例方法。实验表明该方法显著优</pre><br><small>建议 / try: 据我们所知，在本文调研范围内……</small></td><td>Qualify the scope or state the condition; reviewers treat absolutes as red flags.</td></tr><tr data-sev="WARN"><td><span class="badge WARN">WARN</span></td><td><code>ABSOLUTE_CLAIM</code></td><td>draft.md:3</td><td>absolute or overclaiming wording: &#x27;完全&#x27;<pre># 防御性写作示例草稿  本文首次提出一种完全自动的示例方法。实验表明该方法显著优于基线，并证</pre><br><small>建议 / try: 在……条件下，……</small></td><td>Qualify the scope or state the condition; reviewers treat absolutes as red flags.</td></tr><tr data-sev="WARN"><td><span class="badge WARN">WARN</span></td><td><code>CAUSAL_CLAIM</code></td><td>draft.md:3</td><td>causal wording; check whether the design supports it: &#x27;证明&#x27;<pre>全自动的示例方法。实验表明该方法显著优于基线，并证明了核心模块导致性能提升。大量实验验证了方法的有效</pre><br><small>建议 / try: 表明/支持……（除非有形式化证明）</small></td><td>Use 表明/与……相关 unless a causal identification design or formal proof is provided.</td></tr><tr data-sev="WARN"><td><span class="badge WARN">WARN</span></td><td><code>CAUSAL_CLAIM</code></td><td>draft.md:3</td><td>causal wording; check whether the design supports it: &#x27;导致&#x27;<pre>法。实验表明该方法显著优于基线，并证明了核心模块导致性能提升。大量实验验证了方法的有效性。  ##</pre><br><small>建议 / try: 与……相关/可能促进……（除非有因果识别设计）</small></td><td>Use 表明/与……相关 unless a causal identification design or formal proof is provided.</td></tr><tr data-sev="WARN"><td><span class="badge WARN">WARN</span></td><td><code>SIGNIFICANCE_NO_STAT</code></td><td>draft.md:3</td><td>significance wording without a nearby test statistic or CI: &#x27;显著&#x27;<pre>文首次提出一种完全自动的示例方法。实验表明该方法显著优于基线，并证明了核心模块导致性能提升。大量实验</pre><br><small>建议 / try: 在 p&lt;0.05 下显著（需给出检验或 CI），或改用“明显”</small></td><td>Report the test, p-value, confidence interval, or effect size nearby; otherwise use a descriptive word.</td></tr><tr data-sev="WARN"><td><span class="badge WARN">WARN</span></td><td><code>VAGUE_QUANTIFIER</code></td><td>draft.md:3</td><td>vague quantifier; give a number or citation: &#x27;大量&#x27;<pre>方法显著优于基线，并证明了核心模块导致性能提升。大量实验验证了方法的有效性。  ## 局限性  本文</pre><br><small>建议 / try: 给出数量或比例</small></td><td>Replace with a concrete count, effect size, or reference to a table/figure.</td></tr></tbody></table></div></section><section><h2>Claim ledger</h2><div class="table-wrap"><table><thead><tr><th>ID</th><th>Claim</th><th>Evidence</th><th>Found in manuscript</th></tr></thead><tbody><tr><td>C1</td><td>本文首次提出一种完全自动的示例方法。</td><td>表1</td><td>yes</td></tr><tr><td>C2</td><td>实验表明该方法显著优于基线。</td><td>—</td><td>yes</td></tr><tr><td>C3</td><td>该方法在真实机器人上达到 95% 成功率。</td><td>图3</td><td>no</td></tr></tbody></table></div></section><div class="note">This is a heuristic writing check, not peer review and not proof
+that a claim is true. Check every flagged phrase in context; keep the original meaning,
+scope, and numbers. Reports may contain manuscript text; keep private drafts local.
+<br><br>这是启发式写作检查，不是同行评审，也不能证明结论为真。请结合上下文核对每处措辞，
+保留原意、范围和数值。报告含稿件文本，私有草稿请留在本地。</div>
+<script>function filterBy(b){document.querySelectorAll("button.filter").forEach(
+x=>x.setAttribute("aria-pressed", x===b));document.querySelectorAll("#issues tbody tr").forEach(
+r=>{r.hidden = b.dataset.sev!=="ALL" && r.dataset.sev!==b.dataset.sev;});}</script></html>

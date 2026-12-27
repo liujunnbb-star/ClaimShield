@@ -1,0 +1,125 @@
+{
+  "summary": {
+    "errors": 1,
+    "warnings": 7,
+    "infos": 0,
+    "lines": 7,
+    "chars": 110,
+    "claims": 3,
+    "claims_found": 2
+  },
+  "issues": [
+    {
+      "severity": "ERROR",
+      "code": "CLAIM_NO_EVIDENCE",
+      "file": "claims.json",
+      "line": null,
+      "match": "C2",
+      "message": "claim C2 has no evidence pointer",
+      "context": "实验表明该方法显著优于基线。",
+      "suggestion": "",
+      "hint": "Link each claim to a table, figure, section, proof, or experiment ID."
+    },
+    {
+      "severity": "WARN",
+      "code": "CLAIM_NOT_FOUND",
+      "file": "claims.json",
+      "line": null,
+      "match": "C3",
+      "message": "claim C3 text was not found in the manuscript",
+      "context": "该方法在真实机器人上达到 95% 成功率。",
+      "suggestion": "",
+      "hint": "The ledger may be stale; update the claim text or the manuscript."
+    },
+    {
+      "severity": "WARN",
+      "code": "ABSOLUTE_CLAIM",
+      "file": "draft.md",
+      "line": 3,
+      "match": "首次",
+      "message": "absolute or overclaiming wording: '首次'",
+      "context": "# 防御性写作示例草稿  本文首次提出一种完全自动的示例方法。实验表明该方法显著优",
+      "suggestion": "据我们所知，在本文调研范围内……",
+      "hint": "Qualify the scope or state the condition; reviewers treat absolutes as red flags."
+    },
+    {
+      "severity": "WARN",
+      "code": "ABSOLUTE_CLAIM",
+      "file": "draft.md",
+      "line": 3,
+      "match": "完全",
+      "message": "absolute or overclaiming wording: '完全'",
+      "context": "# 防御性写作示例草稿  本文首次提出一种完全自动的示例方法。实验表明该方法显著优于基线，并证",
+      "suggestion": "在……条件下，……",
+      "hint": "Qualify the scope or state the condition; reviewers treat absolutes as red flags."
+    },
+    {
+      "severity": "WARN",
+      "code": "CAUSAL_CLAIM",
+      "file": "draft.md",
+      "line": 3,
+      "match": "证明",
+      "message": "causal wording; check whether the design supports it: '证明'",
+      "context": "全自动的示例方法。实验表明该方法显著优于基线，并证明了核心模块导致性能提升。大量实验验证了方法的有效",
+      "suggestion": "表明/支持……（除非有形式化证明）",
+      "hint": "Use 表明/与……相关 unless a causal identification design or formal proof is provided."
+    },
+    {
+      "severity": "WARN",
+      "code": "CAUSAL_CLAIM",
+      "file": "draft.md",
+      "line": 3,
+      "match": "导致",
+      "message": "causal wording; check whether the design supports it: '导致'",
+      "context": "法。实验表明该方法显著优于基线，并证明了核心模块导致性能提升。大量实验验证了方法的有效性。  ##",
+      "suggestion": "与……相关/可能促进……（除非有因果识别设计）",
+      "hint": "Use 表明/与……相关 unless a causal identification design or formal proof is provided."
+    },
+    {
+      "severity": "WARN",
+      "code": "SIGNIFICANCE_NO_STAT",
+      "file": "draft.md",
+      "line": 3,
+      "match": "显著",
+      "message": "significance wording without a nearby test statistic or CI: '显著'",
+      "context": "文首次提出一种完全自动的示例方法。实验表明该方法显著优于基线，并证明了核心模块导致性能提升。大量实验",
+      "suggestion": "在 p<0.05 下显著（需给出检验或 CI），或改用“明显”",
+      "hint": "Report the test, p-value, confidence interval, or effect size nearby; otherwise use a descriptive word."
+    },
+    {
+      "severity": "WARN",
+      "code": "VAGUE_QUANTIFIER",
+      "file": "draft.md",
+      "line": 3,
+      "match": "大量",
+      "message": "vague quantifier; give a number or citation: '大量'",
+      "context": "方法显著优于基线，并证明了核心模块导致性能提升。大量实验验证了方法的有效性。  ## 局限性  本文",
+      "suggestion": "给出数量或比例",
+      "hint": "Replace with a concrete count, effect size, or reference to a table/figure."
+    }
+  ],
+  "claims": [
+    {
+      "id": "C1",
+      "text": "本文首次提出一种完全自动的示例方法。",
+      "evidence": [
+        "表1"
+      ],
+      "found": true
+    },
+    {
+      "id": "C2",
+      "text": "实验表明该方法显著优于基线。",
+      "evidence": [],
+      "found": true
+    },
+    {
+      "id": "C3",
+      "text": "该方法在真实机器人上达到 95% 成功率。",
+      "evidence": [
+        "图3"
+      ],
+      "found": false
+    }
+  ]
+}
